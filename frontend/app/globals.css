@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cloud text-slatetx antialiased;
+}
+
+.dark body {
+  @apply bg-ink text-slate-200;
+}
+
+/* Flight-path dashed animation */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+.flight-dash {
+  stroke-dasharray: 8 8;
+  animation: dash 30s linear infinite;
+}
+
+/* subtle float for plane/pin markers */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.floaty {
+  animation: floaty 3s ease-in-out infinite;
+}

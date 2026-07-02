@@ -1,0 +1,21 @@
+# Render Blueprint — one-click backend deploy.
+# In Render: New > Blueprint > connect this repo. Then set the secret env vars.
+services:
+  - type: web
+    name: mondee-trip-architect-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: DEFAULT_CURRENCY
+        value: USD
