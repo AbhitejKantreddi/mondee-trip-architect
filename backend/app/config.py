@@ -12,7 +12,7 @@ except Exception:
     pass
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 GROQ_BASE = os.getenv("GROQ_BASE", "https://api.groq.com/openai/v1").strip()
 
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "").strip()
